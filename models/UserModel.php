@@ -90,4 +90,16 @@ class UserModel extends BaseModel {
             [$id]
         );
     }
+
+    public function getPatients(){
+        return $this -> execute(
+            "select * from users where role='patient' and is_active=1"
+        ) -> fetch_all(MYSQLI_ASSOC);
+    }
+
+    public function getDoctors(){
+        return $this -> execute(
+            "select * from users where role='doctor' and is_active=1"
+        ) -> fetch_all(MYSQLI_ASSOC);
+    }
 }
