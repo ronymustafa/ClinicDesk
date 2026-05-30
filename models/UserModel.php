@@ -48,4 +48,9 @@ class UserModel extends BaseModel {
             ]
         );
     }
+
+    public function getAllUsers(): array{
+        $result = $this -> execute("select * from users order by id desc");
+        return $result -> fetch_all(MYSQLI_ASSOC);
+    }
 }

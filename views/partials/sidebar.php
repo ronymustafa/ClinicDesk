@@ -16,9 +16,16 @@
                     </a>
                 </li>
 
+                <li class="nav-item">
+                    <a href="index.php?page=users&action=index" class="nav-link">
+                        <i class="nav-icon fas fa-users"></i>
+                        <p>Users</p>
+                    </a>
+                </li>
+
             </ul>
         </nav>
 
     </div>
 
-</aside>
+</aside>x
