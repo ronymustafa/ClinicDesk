@@ -32,6 +32,7 @@ require_once __DIR__ . "/../partials/sidebar.php";
                             <th>Name</th>
                             <th>Email</th>
                             <th>Role</th>
+                            <th>Actions</th>
                         </tr>
                         </thead>
 
@@ -44,6 +45,18 @@ require_once __DIR__ . "/../partials/sidebar.php";
                                 <td><?= htmlspecialchars($user['name']) ?></td>
                                 <td><?= htmlspecialchars($user['email']) ?></td>
                                 <td><?= htmlspecialchars($user['role']) ?></td>
+
+                                <td>
+                                    <a href="index.php?page=users&action=edit&id=<?= $user['id'] ?>"
+                                       class="btn btn-sm btn-primary">
+                                        Edit
+                                    </a>
+                                    <a href="index.php?page=users&action=delete&id=<?= $user['id'] ?>"
+                                        class="btn btn-sm btn-danger"
+                                        onclick="return confirm('Are you sure?')">
+                                            Delete
+                                    </a>
+                                </td>
                             </tr>
 
                         <?php endforeach; ?>

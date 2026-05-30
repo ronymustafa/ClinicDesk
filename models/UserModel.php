@@ -53,4 +53,41 @@ class UserModel extends BaseModel {
         $result = $this -> execute("select * from users order by id desc");
         return $result -> fetch_all(MYSQLI_ASSOC);
     }
+
+    public function createUser(array $data): bool{
+        return $this -> execute(
+            "insert into users (name, email, password, role, phone)
+            values (?, ?, ?, ?, ?)",
+            "sssss",
+            [
+                $data["name"],
+                $data["email"],
+                $data["password"],
+                $data["role"],
+                $data["phone"]
+            ]
+        );
+    }
+
+    public function updateUser(int $id, array $data): bool{
+        return $this -> execute(
+            "update users set name=?, email=?, role=?, phone=? where id=?",
+            "ssssi",
+            [
+                $data["name"],
+                $data["email"],
+                $data["role"],
+                $data["phone"],
+                $id
+            ]
+        );
+    }
+
+    public function delete(int $id): bool{
+        return $this -> execute(
+            "delete from users where id=?",
+            "i",
+            [$id]
+        );
+    }
 }
